@@ -1,0 +1,26 @@
+name: Bump rapidraw
+
+on:
+  schedule:
+    - cron: "29 */6 * * *" # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update cask to latest release
+        run: ./bin/bump-rapidraw.sh Casks/rapidraw.rb
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then exit 0; fi
+          ver=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/rapidraw.rb)
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "rapidraw $ver"
+          git pull --rebase
+          git push
