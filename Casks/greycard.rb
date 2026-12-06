@@ -1,6 +1,6 @@
 cask "greycard" do
-  version "0.13.1"
-  sha256 "5330dff6fce6f1bace836b9597ba8d710d5e4bbe5f3478485a2bef290ffa956e"
+  version "0.14.0"
+  sha256 "7da389e9f9126d4c867b4cf1dcd85f4f9054b591632fd34bacbc56a91389bbcc"
 
   url "https://github.com/jessolmstead/greycard/releases/download/v#{version}/greycard-#{version}-aarch64-macos.tar.gz"
   name "greycard"
