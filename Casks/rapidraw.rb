@@ -15,16 +15,14 @@ cask "rapidraw" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "RapidRAW.app"
 
   # Ad-hoc signed, not notarized: clear quarantine, otherwise Gatekeeper
   # refuses the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/RapidRAW.app"],
-                   sudo: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/RapidRAW.app"]
   end
 
   zap trash: [

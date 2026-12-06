@@ -13,7 +13,7 @@ cask "greycard" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :ventura" # upstream requires 13.4+
+  depends_on macos: :ventura # upstream requires 13.4+
 
   app "greycard-#{version}-aarch64-macos/greycard.app"
   # Symlinks (like upstream install.sh) so each binary still finds
@@ -23,10 +23,8 @@ cask "greycard" do
 
   # Not notarized: clear quarantine the same way upstream install.sh does,
   # otherwise Gatekeeper refuses the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/greycard.app"],
-                   sudo: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/greycard.app"]
   end
 
   zap trash: [
