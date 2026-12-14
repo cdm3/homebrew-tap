@@ -1,9 +1,9 @@
 cask "creality-scan" do
-  version "4.3.4"
-  sha256 "f1b65ad4d9072d05893ff6fb25093ddf7bdbea28388bfee22d763085c1f1a350"
+  version "4.3.5"
+  sha256 "ab867ebfc49191aeee347a7c605544ed9b7a54bf5b9eb3d59faab8da7121766a"
 
   # The CDN path contains a per-release hash; bin/bump-creality-scan.sh rewrites it.
-  url "https://file2-cdn.creality.com/file/8075324a7db741aacc1f85afcf0fb831/CrealityScan_mac_#{version}.pkg"
+  url "https://file2-cdn.creality.com/file/6c6239cc27df1a71b34f1fb022d7c8fc/CrealityScan_mac_#{version}.pkg"
   name "Creality Scan"
   desc "Software for Creality 3D scanners"
   homepage "https://www.creality.com/download"
