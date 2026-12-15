@@ -23,8 +23,13 @@ cask "greycard" do
 
   # Not notarized: clear quarantine the same way upstream install.sh does,
   # otherwise Gatekeeper refuses the first launch.
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/greycard.app"]
+  # Deliberately the legacy `postflight` (deprecated warning is expected): the newer
+  # `postflight_steps` runs in Homebrew's sandbox, where macOS denies xattr writes
+  # to apps in /Applications ("Operation not permitted").
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/greycard.app"],
+                   sudo: false
   end
 
   zap trash: [
