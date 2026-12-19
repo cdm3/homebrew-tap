@@ -17,9 +17,9 @@ trap 'rm -f "$json" "$tmp"' EXIT
 if [ -n "${BAMBU_RELEASE_JSON:-}" ]; then
   cp "$BAMBU_RELEASE_JSON" "$json"
 elif [ -n "${GH_TOKEN:-}" ]; then
-  curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -o "$json" "https://api.github.com/repos/$repo/releases/latest"
+  curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -H "Authorization: Bearer $GH_TOKEN" -o "$json" "https://api.github.com/repos/$repo/releases/latest"
 else
-  curl -fsSL -o "$json" "https://api.github.com/repos/$repo/releases/latest"
+  curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -o "$json" "https://api.github.com/repos/$repo/releases/latest"
 fi
 
 found=$(python3 -I - "$json" <<'PY'
@@ -46,7 +46,7 @@ fi
 
 ver=${new%,*}
 ts=${new#*,}
-curl -fsSL -o "$tmp" "https://github.com/$repo/releases/download/v$ver/Bambu_Studio_v$ver-$ts.dmg"
+curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -o "$tmp" "https://github.com/$repo/releases/download/v$ver/Bambu_Studio_v$ver-$ts.dmg"
 if command -v sha256sum >/dev/null 2>&1; then
   sha=$(sha256sum "$tmp" | cut -d' ' -f1)
 else

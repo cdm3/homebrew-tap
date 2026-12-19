@@ -11,7 +11,7 @@ repo=jessolmstead/greycard
 if [ -n "${GREYCARD_VERSION:-}" ]; then
   new=$GREYCARD_VERSION
 else
-  tag=$(curl -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")
+  tag=$(curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")
   tag=${tag##*/}
   new=${tag#v}
 fi
@@ -29,7 +29,7 @@ fi
 url="https://github.com/$repo/releases/download/v$new/greycard-$new-aarch64-macos.tar.gz"
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
-curl -fsSL -o "$tmp" "$url"
+curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -o "$tmp" "$url"
 if command -v sha256sum >/dev/null 2>&1; then
   sha=$(sha256sum "$tmp" | cut -d' ' -f1)
 else

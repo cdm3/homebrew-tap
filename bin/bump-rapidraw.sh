@@ -10,7 +10,7 @@ repo=CyberTimon/RapidRAW
 if [ -n "${RAPIDRAW_VERSION:-}" ]; then
   new=$RAPIDRAW_VERSION
 else
-  tag=$(curl -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")
+  tag=$(curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")
   tag=${tag##*/}
   new=${tag#v}
 fi
@@ -28,7 +28,7 @@ fi
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 hash_of() {
-  curl -fsSL -o "$tmp" "https://github.com/$repo/releases/download/v$new/02_RapidRAW_v${new}_$1.dmg"
+  curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -o "$tmp" "https://github.com/$repo/releases/download/v$new/02_RapidRAW_v${new}_$1.dmg"
   if command -v sha256sum >/dev/null 2>&1; then
     sha256sum "$tmp" | cut -d' ' -f1
   else

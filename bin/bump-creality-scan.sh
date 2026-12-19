@@ -12,7 +12,7 @@ page_url=https://www.creality.com/download
 page=$(mktemp)
 tmp=$(mktemp)
 trap 'rm -f "$page" "$tmp"' EXIT
-curl -fsSL -A "Mozilla/5.0" -o "$page" "$page_url"
+curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -A "Mozilla/5.0" -o "$page" "$page_url"
 
 # Highest CrealityScan_mac_<ver>.pkg on the page -> "<ver> <hash>"
 found=$(python3 -I - "$page" <<'PY'
@@ -38,7 +38,7 @@ if [ "$new" = "$cur" ]; then
 fi
 
 url="https://file2-cdn.creality.com/file/$hash/CrealityScan_mac_$new.pkg"
-curl -fsSL -o "$tmp" "$url"
+curl -fsSL --retry 4 --retry-delay 15 --retry-all-errors --connect-timeout 30 --max-time 1200 -o "$tmp" "$url"
 if command -v sha256sum >/dev/null 2>&1; then
   sha=$(sha256sum "$tmp" | cut -d' ' -f1)
 else
